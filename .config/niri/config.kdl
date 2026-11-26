@@ -159,24 +159,27 @@ overview {
 // See the binds section below for more spawn examples.
 // This line starts waybar, a commonly used bar for Wayland compositors.
 environment {
-  XDG_CURRENT_DESKTOP "niri"
+  // ":GNOME" makes Chromium/Electron apps pick the gnome-libsecret password
+  // store (uses gnome-keyring) instead of the insecure "basic" fallback.
+  // Portal matching still keys off "niri" (first entry), so it's unaffected.
+  XDG_CURRENT_DESKTOP "niri:GNOME"
   ELECTRON_OZONE_PLATFORM_HINT "wayland"
 }
 
 spawn-at-startup "nm-applet" "--no-agent"
-spawn-sh-at-startup "swayidle -w timeout 300 'loginctl lock-session' timeout 600 'niri msg action power-off-monitors' resume 'niri msg action power-on-monitors' before-sleep 'loginctl lock-session'"
+spawn-sh-at-startup "swayidle -w timeout 300 'loginctl lock-session' timeout 900 'niri msg action power-off-monitors' resume 'niri msg action power-on-monitors' before-sleep 'loginctl lock-session'"
 
-workspace "0:home"    { open-on-output "DP-2"; }
-workspace "1:term"    { open-on-output "DP-2"; }
-workspace "3:dev"     { open-on-output "DP-2"; }
-workspace "4:ops"     { open-on-output "DP-2"; }
-workspace "5:devweb"  { open-on-output "DP-2"; }
-workspace "6:git"     { open-on-output "DP-2"; }
-workspace "2:web"     { open-on-output "DP-4"; }
-workspace "7:music"   { open-on-output "DP-4"; }
-workspace "8:video"   { open-on-output "DP-4"; }
-workspace "9:trash"   { open-on-output "DP-5"; }
-workspace "scratch"   { open-on-output "DP-2"; }
+workspace "0:home"    { open-on-output "Samsung Electric Company Odyssey G8 HNBX900160"; }
+workspace "1:term"    { open-on-output "Samsung Electric Company Odyssey G8 HNBX900160"; }
+workspace "3:dev"     { open-on-output "Samsung Electric Company Odyssey G8 HNBX900160"; }
+workspace "4:ops"     { open-on-output "Samsung Electric Company Odyssey G8 HNBX900160"; }
+workspace "5:devweb"  { open-on-output "Samsung Electric Company Odyssey G8 HNBX900160"; }
+workspace "6:git"     { open-on-output "Samsung Electric Company Odyssey G8 HNBX900160"; }
+workspace "2:web"     { open-on-output "GIGA-BYTE TECHNOLOGY CO., LTD. AORUS FO32U2P 25470B001671"; }
+workspace "7:music"   { open-on-output "GIGA-BYTE TECHNOLOGY CO., LTD. AORUS FO32U2P 25470B001671"; }
+workspace "8:video"   { open-on-output "GIGA-BYTE TECHNOLOGY CO., LTD. AORUS FO32U2P 25470B001671"; }
+workspace "9:trash"   { open-on-output "Invalid Vendor Codename - RTK Type-C Unknown"; }
+workspace "scratch"   { open-on-output "Samsung Electric Company Odyssey G8 HNBX900160"; }
 hotkey-overlay {
     skip-at-startup
 }

@@ -17,6 +17,9 @@ binds {
     Mod+M hotkey-overlay-title="Task Manager" {
         spawn "dms" "ipc" "call" "processlist" "focusOrToggle";
     }
+    Mod+Shift+M hotkey-overlay-title="Fix dms bar monitors" {
+        spawn "/home/bytee_profile/.config/niri/scripts/fix-dms-monitors";
+    }
 
     Super+X hotkey-overlay-title="Power Menu: Toggle" { spawn "dms" "ipc" "call" "powermenu" "toggle"; }
     Mod+Comma hotkey-overlay-title="Settings" {
